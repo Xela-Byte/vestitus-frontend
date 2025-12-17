@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vestitus Frontend
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+**Vestitus Frontend** is a Next.js 16 application using React 19, TypeScript 5, and Tailwind CSS 4. This is an early-stage project with a minimal structure currently containing only the default template setup.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Key Stack:**
+
+- Next.js 16.0.10 (App Router) - Server & client components
+- React 19.2.1
+- TypeScript 5 (strict mode enabled)
+- Tailwind CSS 4
+- ESLint 9 with Next.js config
+
+## Architecture & Structure
+
+```
+app/                    # Next.js App Router - all pages and layouts
+├── layout.tsx         # Root layout with font setup and metadata
+├── page.tsx           # Home page (currently boilerplate)
+├── globals.css        # Global Tailwind styles
+└── favicon.ico        # Site favicon
+
+public/               # Static assets
+eslint.config.mjs     # ESLint config using flat config format (v9)
+tsconfig.json         # TypeScript strict mode configuration
+next.config.ts        # Empty Next.js config (ready for extensions)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development Workflows
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Running & Building
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Start dev server (http://localhost:3000, auto-reload)
+npm run build    # Production build
+npm start        # Start production server
+npm run lint     # Run ESLint checks
+```
 
-## Learn More
+### Important Notes
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js App Router only** - All routing through `app/` directory, no `pages/` directory
+- **TypeScript strict mode** - All files must pass strict type checking
+- **Tailwind CSS 4** - Use class-based styling; config is minimal (defaults apply)
+- **Auto-formatting**: ESLint uses Next.js config + TypeScript rules (enforce consistent patterns)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key Conventions & Patterns
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Component Structure
 
-## Deploy on Vercel
+- Server Components by default in App Router (faster, no JS sent to client)
+- Explicitly mark interactive components with `"use client"` directive when needed
+- Export metadata for pages: `export const metadata: Metadata = { ... }`
+- Use `next/image` for all images (automatic optimization)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Styling
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Tailwind-first** approach - inline classes, no separate CSS files except globals.css
+- Dark mode support via `dark:` classes (see layout.tsx for setup)
+- Responsive design using `sm:`, `md:`, `lg:` breakpoints
+- Current example: `"bg-white dark:bg-black"` for theme-aware backgrounds
+
+### TypeScript
+
+- Strict mode enforced - no implicit `any`
+- Use `Readonly<>` wrapper for immutable props (see layout.tsx)
+- Type imports: `import type { ComponentProps } from "react"`
+- Generated types in `next-env.d.ts` (do not edit manually)
+
+## Integration Points & Dependencies
+
+### External Services
+
+- Currently none configured; `next.config.ts` is empty and ready for extensions
+
+### Build & Type Checking
+
+- ESLint runs on save (configured with Next.js core-web-vitals + TypeScript)
+- TypeScript compilation via Next.js build pipeline (emits no files, type-check only)
+- Watch mode in dev maintains type safety automatically
+
+## Common Tasks
+
+### Adding a New Page
+
+1. Create file: `app/section/page.tsx`
+2. Export default component + optional metadata
+3. Use relative navigation with `Link` from `next/link`
+
+### Adding Client-Side Interactivity
+
+1. Add `"use client"` at top of file
+2. Import React hooks (`useState`, `useEffect`, etc.)
+3. ESLint will catch invalid hook usage automatically
+
+### Styling a Component
+
+- Use Tailwind classes inline
+- For theme consistency, reference `globals.css` font variables: `font-sans`, `font-mono`
+- Test dark mode with browser dev tools: toggle `prefers-color-scheme`
+
+## Debugging & Error Handling
+
+- **Type errors**: Check `next-env.d.ts` is up-to-date; run `npm run build` to regenerate
+- **Import errors**: Verify file extensions (`.tsx` for components, `.ts` for utilities)
+- **Styling issues**: Inspect with browser DevTools; Tailwind classes apply directly
+- **Build failures**: ESLint errors block production builds; run `npm run lint` to check
+
+## Development Tips
+
+- Keep components focused and composable
+- Prefer Server Components for data fetching (built-in support in App Router)
+- Use `React.ReactNode` type for children props (see layout.tsx pattern)
+- The project is minimal - be prepared to establish new patterns as features are added
